@@ -1,4 +1,4 @@
-import { createFormFactory } from "@tanstack/react-form";
+import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiCalls, InventoryPostParams, InventoryTable } from "../../api/api";
 import type { FieldApi } from '@tanstack/react-form';
@@ -139,21 +139,7 @@ export default function InventoryForm({ action, inventoryId, freezer, category, 
         }
     });
 
-    const formFactory = createFormFactory<InventoryFields>({
-        defaultValues: {
-            freezer,
-            category,
-            item,
-            unit,
-            location,
-            entryDate: entryDate,
-            expDate: expDate,
-            quantity: '0',
-            description: '',
-        }
-    });
-
-    const form = formFactory.useForm({
+    const form = useForm<InventoryFields>({
         defaultValues: {
             freezer: freezer,
             category: category,
@@ -162,8 +148,8 @@ export default function InventoryForm({ action, inventoryId, freezer, category, 
             location: location,
             entryDate: entryDate,
             expDate: expDate,
-            quantity: quantity,
-            description: description,
+            quantity: quantity ?? '0',
+            description: description ?? '',
         },
         onSubmit: ({ value }) => {
             console.log(`Freezer: ${value.freezer}`);

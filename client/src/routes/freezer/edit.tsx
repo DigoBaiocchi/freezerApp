@@ -3,7 +3,7 @@ import { IndividualTables } from '../../api/api'
 import MainBodyIndividualTable from '@/components/MainBodyIndividualTable';
 const tableName: IndividualTables = 'freezer';
 
-export const Route = createFileRoute(`/${tableName}/edit`)({
+export const Route = createFileRoute('/freezer/edit')({
   component: () => {
     return <MainBodyIndividualTable tableName={tableName} />
   }

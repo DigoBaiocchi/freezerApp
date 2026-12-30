@@ -4,7 +4,7 @@ import MainBodyIndividualTable from '@/components/MainBodyIndividualTable';
 
 const tableName: IndividualTables = 'item';
 
-export const Route = createFileRoute(`/${tableName}/edit`)({
+export const Route = createFileRoute('/item/edit')({
   component: () => {
     return <MainBodyIndividualTable tableName={tableName} />
   }

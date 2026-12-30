@@ -1,4 +1,4 @@
-import { FieldApi, createFormFactory } from "@tanstack/react-form";
+import { FieldApi, useForm } from "@tanstack/react-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ApiCalls, IndividualTables } from "../api/api";
 import { Button } from "./ui/button";
@@ -36,13 +36,7 @@ function Form({ tableName }: TableName) {
     }
   });
 
-  const formFactory = createFormFactory<Name>({
-    defaultValues: {
-      name: '',
-    }
-  });
-
-  const form = formFactory.useForm({
+  const form = useForm<Name>({
     defaultValues: {
       name: '',
     },
