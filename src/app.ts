@@ -13,7 +13,7 @@ import locationRouter from './routes/location';
 import inventoryRouter from './routes/inventory';
 import { DatabaseSchema } from "./database/createTablesQueries";
 
-// dotenv.config({ path: '.env.development.local' });
+dotenv.config();
 
 export const app:Express = express();
 const port = config.PORT;

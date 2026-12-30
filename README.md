@@ -40,8 +40,9 @@ npm i
 npm run dev
 ```
 
+## Database setup
+Postgres - https://www.postgresql.org/download/
+PGadmin - https://www.pgadmin.org/download/
+
 ## .env file
-Create a .env file with the following variables:
-* PORT: port used to run your back-end
-* DATABASE_URL: URL of your postgres database
-* CLIENT_URL: URL of where your front-end is being hosted on
+Use variables in .env.example
